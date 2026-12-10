@@ -287,6 +287,12 @@ export function RecipeCard({ recipe, vegs }: { recipe: Recipe; vegs: Vegetable[]
                 <span className="rounded-full bg-accent-wash px-2 py-0.5 text-xs font-bold text-accent">シェフ監修</span>
               )}
               {recipe.usedOwnHarvest && <span className="text-xs">自分で育てた野菜</span>}
+              {recipe.likes != null && (
+                <span className="inline-flex items-center gap-1 text-xs">
+                  <Icon name="heart" className="size-3.5" />
+                  いいね {recipe.likes}
+                </span>
+              )}
             </span>
           </span>
           <Icon name="chevron" className="size-5 shrink-0 text-muted transition group-open:rotate-90" />

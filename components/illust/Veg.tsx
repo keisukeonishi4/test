@@ -89,6 +89,22 @@ export function VegShapeG({ shape, color, x = 0, y = 0, scale = 1 }: { shape: Ve
         <circle cx="44" cy="148" r="8" fill={c("yellow")} />
       </>
     ),
+    negi: (
+      <>
+        <g fill={c("leaf")}>
+          <path d="M84 120 Q74 70 60 24 Q68 22 72 28 Q86 72 96 120Z" />
+          <path d="M104 120 Q120 70 142 30 Q150 32 148 40 Q128 80 114 120Z" fill={c("leaf-dark")} />
+        </g>
+        <rect x="88" y="34" width="22" height="92" rx="11" fill={body} />
+        <rect x="86" y="118" width="26" height="52" rx="10" fill={c("plate")} />
+        <path d="M92 126 v38 M104 126 v38" stroke={c("leaf-light")} strokeWidth="2" opacity="0.6" />
+        <g stroke={c("root")} strokeWidth="3" strokeLinecap="round" fill="none">
+          <path d="M92 168 q-6 12 -14 18" />
+          <path d="M99 170 v20" />
+          <path d="M106 168 q6 12 14 18" />
+        </g>
+      </>
+    ),
   };
   return <g transform={`translate(${x} ${y}) translate(100 100) scale(${scale}) translate(-100 -100)`}>{shapes[shape]}</g>;
 }

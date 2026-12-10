@@ -8,3 +8,5 @@ export const seasonLabel: Record<Season, string> = {
 };
 
 export const difficultyLabel = { easy: "やさしい", normal: "ふつう" } as const;
+
+export const challengeKindLabel = { grow: "育てて記録", record: "数を記録", recipe: "レシピを考える" } as const;

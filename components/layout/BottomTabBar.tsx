@@ -7,7 +7,7 @@ const tabs: { href: string; label: string; icon: IconName; match: (p: string) =>
   { href: "/", label: "ホーム", icon: "home", match: (p) => p === "/" },
   { href: "/live", label: "ライブ", icon: "live", match: (p) => p.startsWith("/live") },
   { href: "/zukan", label: "図鑑", icon: "book", match: (p) => p.startsWith("/zukan") },
-  { href: "/community", label: "みんな", icon: "people", match: (p) => p.startsWith("/community") || p.startsWith("/market") },
+  { href: "/community", label: "みんな", icon: "people", match: (p) => p.startsWith("/community") },
   { href: "/mypage", label: "マイ", icon: "person", match: (p) => p.startsWith("/mypage") },
 ];
 

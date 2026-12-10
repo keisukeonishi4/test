@@ -12,7 +12,7 @@ const IDS = ["grow", "cook", "qa"];
 
 export function CommunityView({ posts, recipes, vegetables }: { posts: Post[]; recipes: Recipe[]; vegetables: Vegetable[] }) {
   const current = useQueryTab("tab", IDS, "grow");
-  const vegOf = (id: string) => vegetables.find((v) => v.id === id);
+  const vegOf = (id: string | null) => vegetables.find((v) => v.id === id);
   const wikis = posts.filter((p) => p.type === "wiki");
   const diaries = posts.filter((p) => p.type === "diary");
   const questions = posts.filter((p) => p.type === "question");
@@ -58,22 +58,6 @@ export function CommunityView({ posts, recipes, vegetables }: { posts: Post[]; r
             {recipes.map((r) => (
               <RecipeCard key={r.id} recipe={r} vegs={r.vegetableIds.map(vegOf).filter((v): v is Vegetable => !!v)} />
             ))}
-            <nav aria-label="育てた野菜のつなぎ先" className="grid grid-cols-2 gap-3">
-              <Link href="/market" className="overflow-hidden rounded-2xl border-2 border-line bg-paper hover:bg-wash">
-                <Illust kind="market" label="収穫野菜のかご" rounded="" className="aspect-[4/3]" />
-                <span className="block p-3">
-                  <span className="block font-bold">おすそわけマーケット</span>
-                  <span className="block text-sm text-muted">育てた野菜を出品・購入</span>
-                </span>
-              </Link>
-              <Link href="/support" className="overflow-hidden rounded-2xl border-2 border-line bg-paper hover:bg-wash">
-                <Illust kind="kids" label="子ども食堂の食卓" rounded="" className="aspect-[4/3]" />
-                <span className="block p-3">
-                  <span className="block font-bold">子ども食堂を応援</span>
-                  <span className="block text-sm text-muted">種を届けるプロジェクト</span>
-                </span>
-              </Link>
-            </nav>
           </>
         )}
 

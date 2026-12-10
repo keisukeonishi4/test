@@ -11,6 +11,8 @@ type MockState = {
   liked: string[]; // いいねした投稿
   addedToWiki: string[]; // 「まとめに追加」した栽培日記
   myComments: { postId: string; body: string }[]; // 自分が書いたコメント・回答
+  joined: string[]; // 参加したチャレンジ
+  notifyChallenges: string[]; // 開始通知を受け取るチャレンジ
 };
 
 const initial: MockState = {
@@ -22,6 +24,8 @@ const initial: MockState = {
   liked: [],
   addedToWiki: [],
   myComments: [],
+  joined: [],
+  notifyChallenges: [],
 };
 
 const KEY = "yasai-isan-mock";

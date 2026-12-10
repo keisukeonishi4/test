@@ -56,5 +56,71 @@
       "[手順2]"
     ],
     "usedOwnHarvest": true
+  },
+  {
+    "id": "cr-1",
+    "vegetableIds": [
+      "veg-c"
+    ],
+    "title": "[野菜名C]の皮ごと焼きびたし",
+    "author": "[ニックネーム]",
+    "byChef": false,
+    "ingredients": [
+      "[野菜名C]",
+      "[材料]",
+      "[材料]"
+    ],
+    "steps": [
+      "[手順1]",
+      "[手順2]",
+      "[手順3]"
+    ],
+    "usedOwnHarvest": true,
+    "challengeId": "ch-recipe",
+    "likes": 42
+  },
+  {
+    "id": "cr-2",
+    "vegetableIds": [
+      "veg-c"
+    ],
+    "title": "[野菜名C]のとろとろ味噌炒め",
+    "author": "[ニックネーム]",
+    "byChef": false,
+    "ingredients": [
+      "[野菜名C]",
+      "[材料]",
+      "[材料]"
+    ],
+    "steps": [
+      "[手順1]",
+      "[手順2]",
+      "[手順3]"
+    ],
+    "usedOwnHarvest": false,
+    "challengeId": "ch-recipe",
+    "likes": 27
+  },
+  {
+    "id": "cr-3",
+    "vegetableIds": [
+      "veg-c"
+    ],
+    "title": "[野菜名C]の食べ比べ浅漬け",
+    "author": "[ニックネーム]",
+    "byChef": false,
+    "ingredients": [
+      "[野菜名C]",
+      "[材料]",
+      "[材料]"
+    ],
+    "steps": [
+      "[手順1]",
+      "[手順2]",
+      "[手順3]"
+    ],
+    "usedOwnHarvest": true,
+    "challengeId": "ch-recipe",
+    "likes": 15
   }
 ]

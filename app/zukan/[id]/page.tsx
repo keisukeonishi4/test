@@ -73,9 +73,6 @@ export default async function ZukanDetailPage({ params }: { params: Promise<{ id
       </div>
 
       <StickyActionBar>
-        <ButtonLink href={`/market?veg=${veg.id}`} variant="outline" size="lg" className="flex-1">
-          食べたい
-        </ButtonLink>
         <ButtonLink href={`/buy/${veg.id}`} size="lg" className="flex-1">
           育てたい（種）
         </ButtonLink>

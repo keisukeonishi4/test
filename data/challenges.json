@@ -1,0 +1,264 @@
+[
+  {
+    "id": "ch-negi",
+    "kind": "record",
+    "status": "open",
+    "title": "無限ネギは何回収穫できるかチャレンジ",
+    "question": "根っこから育て直すネギ、何回収穫できる？",
+    "lead": "根元を水やプランターに挿して、伸びたら切って、また伸ばす。何回目まで元気に伸びるか、みんなで記録します。",
+    "vegetableId": null,
+    "art": {
+      "shape": "negi",
+      "color": "green"
+    },
+    "period": {
+      "start": "2026/11/15",
+      "end": "2027/01/31"
+    },
+    "daysLeft": 52,
+    "participants": 102,
+    "postsCount": 318,
+    "beginnerOk": true,
+    "planterOk": true,
+    "rules": [
+      "収穫するたびに「何回目か」と写真を投稿する",
+      "水栽培でもプランターでもOK。どちらで育てたか書く",
+      "伸びなくなったら、それも記録して終了"
+    ],
+    "phases": [
+      {
+        "id": "set",
+        "label": "植えつけ"
+      },
+      {
+        "id": "regrow",
+        "label": "伸びてきた"
+      },
+      {
+        "id": "harvest",
+        "label": "収穫した"
+      }
+    ],
+    "kit": {
+      "title": "無限ネギ スターターキット",
+      "includes": [
+        "ネギの苗",
+        "小さめのプランター",
+        "培養土",
+        "記録シート"
+      ],
+      "price": 1480,
+      "points": 74
+    },
+    "record": {
+      "unit": "回",
+      "label": "収穫できた回数",
+      "buckets": [
+        {
+          "label": "1回",
+          "count": 12
+        },
+        {
+          "label": "2回",
+          "count": 28
+        },
+        {
+          "label": "3回",
+          "count": 35
+        },
+        {
+          "label": "4回",
+          "count": 18
+        },
+        {
+          "label": "5回以上",
+          "count": 9
+        }
+      ]
+    }
+  },
+  {
+    "id": "ch-daikon",
+    "kind": "grow",
+    "status": "open",
+    "title": "伝統野菜の[野菜名B]を作ってみようチャレンジ",
+    "question": "はじめてでも、[野菜名B]をまっすぐ太く育てられる？",
+    "lead": "種まきから収穫まで、途中の失敗も含めて記録します。うまくいかなかった記録も、次に育てる人のヒントになります。",
+    "vegetableId": "veg-b",
+    "art": {
+      "shape": "daikon",
+      "color": "white"
+    },
+    "period": {
+      "start": "2026/10/01",
+      "end": "2027/02/28"
+    },
+    "daysLeft": 80,
+    "participants": 64,
+    "postsCount": 142,
+    "beginnerOk": true,
+    "planterOk": false,
+    "rules": [
+      "種まき・間引き・収穫のときに、それぞれ1回以上投稿する",
+      "失敗やつまずきも、そのまま書く",
+      "収穫したら長さを測って写真を投稿する"
+    ],
+    "phases": [
+      {
+        "id": "sow",
+        "label": "種まき"
+      },
+      {
+        "id": "thin",
+        "label": "間引き"
+      },
+      {
+        "id": "grow",
+        "label": "太らせる"
+      },
+      {
+        "id": "harvest",
+        "label": "収穫"
+      }
+    ],
+    "kit": {
+      "title": "[野菜名B] チャレンジセット",
+      "includes": [
+        "[野菜名B]の種",
+        "育て方カード",
+        "記録シート"
+      ],
+      "price": 680,
+      "points": 34
+    }
+  },
+  {
+    "id": "ch-recipe",
+    "kind": "recipe",
+    "status": "open",
+    "title": "[野菜名C]のおいしい食べ方を考えようチャレンジ",
+    "question": "[野菜名C]の個性がいちばん伝わる食べ方は？",
+    "lead": "育てた[野菜名C]でも、買った[野菜名C]でもOK。いつもの料理でかまいません。食べ比べの感想も歓迎です。",
+    "vegetableId": "veg-c",
+    "art": {
+      "shape": "eggplant",
+      "color": "purple"
+    },
+    "period": {
+      "start": "2026/12/01",
+      "end": "2026/12/31"
+    },
+    "daysLeft": 21,
+    "participants": 38,
+    "postsCount": 45,
+    "beginnerOk": true,
+    "planterOk": true,
+    "rules": [
+      "[野菜名C]を使ったレシピを、写真と手順つきで投稿する",
+      "どんな個性を活かしたかをひとこと書く",
+      "いいねが多かったレシピは、次のライブで紹介します"
+    ],
+    "phases": [],
+    "kit": null
+  },
+  {
+    "id": "ch-turnip",
+    "kind": "grow",
+    "status": "ended",
+    "title": "[野菜名A]をプランターで育て比べチャレンジ",
+    "question": "プランターでも畑と同じように[野菜名A]は育つ？",
+    "lead": "プランターと畑で育て比べた記録から、わかったことをまとめました。",
+    "vegetableId": "veg-a",
+    "art": {
+      "shape": "turnip",
+      "color": "red"
+    },
+    "period": {
+      "start": "2026/03/01",
+      "end": "2026/06/30"
+    },
+    "daysLeft": 0,
+    "participants": 86,
+    "postsCount": 506,
+    "beginnerOk": true,
+    "planterOk": true,
+    "rules": [
+      "プランターか畑か、育てた場所を書く",
+      "種まきから収穫まで、週に1回以上投稿する"
+    ],
+    "phases": [
+      {
+        "id": "sow",
+        "label": "種まき"
+      },
+      {
+        "id": "harvest",
+        "label": "収穫"
+      }
+    ],
+    "kit": {
+      "title": "[野菜名A] 育て比べセット",
+      "includes": [
+        "[野菜名A]の種",
+        "プランター",
+        "記録シート"
+      ],
+      "price": 1280,
+      "points": 64
+    },
+    "findings": [
+      {
+        "heading": "プランターの深さ",
+        "body": "[深さによる育ち方の違い：投稿からのまとめ]",
+        "sources": 24
+      },
+      {
+        "heading": "水やりのタイミング",
+        "body": "[水やりで差が出たポイント：投稿からのまとめ]",
+        "sources": 31
+      },
+      {
+        "heading": "よくあった失敗",
+        "body": "[つまずきと、その対処：投稿からのまとめ]",
+        "sources": 18
+      }
+    ]
+  },
+  {
+    "id": "ch-squash",
+    "kind": "grow",
+    "status": "upcoming",
+    "title": "[野菜名D]をベランダで育てられるかチャレンジ",
+    "question": "つるが伸びる[野菜名D]、ベランダでどこまで育つ？",
+    "lead": "春の種まきに合わせて始まります。通知を受け取ると、開始日にお知らせします。",
+    "vegetableId": "veg-d",
+    "art": {
+      "shape": "squash",
+      "color": "orange"
+    },
+    "period": {
+      "start": "2027/03/01",
+      "end": "2027/08/31"
+    },
+    "daysLeft": 81,
+    "participants": 0,
+    "postsCount": 0,
+    "beginnerOk": false,
+    "planterOk": true,
+    "rules": [
+      "育てる場所の広さを最初に書く",
+      "つるの長さと実の数を記録する"
+    ],
+    "phases": [
+      {
+        "id": "sow",
+        "label": "種まき"
+      },
+      {
+        "id": "harvest",
+        "label": "収穫"
+      }
+    ],
+    "kit": null
+  }
+]

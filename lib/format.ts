@@ -10,3 +10,7 @@ export const pct = (v: number, max: number) => Math.round((v / max) * 100);
 
 // ポイント（ダミー）
 export const POINTS = { recipe: 50, recipePick: 300 } as const;
+
+// チャレンジの開催状況（daysLeft はダミー）
+export const challengeStatusText = (c: { status: "open" | "upcoming" | "ended"; daysLeft: number }) =>
+  c.status === "open" ? `開催中・残り${c.daysLeft}日` : c.status === "upcoming" ? `あと${c.daysLeft}日で開始` : "終了";

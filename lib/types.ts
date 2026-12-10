@@ -3,7 +3,7 @@
 export type Season = "spring" | "summer" | "autumn" | "winter";
 
 // イラストの描き分け（実在品種ではなく、形と色の組み合わせ）
-export type VegShape = "turnip" | "daikon" | "eggplant" | "squash" | "carrot" | "chili" | "greens" | "cucumber";
+export type VegShape = "turnip" | "daikon" | "eggplant" | "squash" | "carrot" | "chili" | "greens" | "cucumber" | "negi";
 export type VegColor = "red" | "white" | "purple" | "orange" | "green" | "yellow";
 
 export type Vegetable = {
@@ -46,7 +46,11 @@ export type Post =
   | {
       id: string;
       type: "diary";
-      vegetableId: string;
+      vegetableId: string | null;
+      challengeId?: string;
+      phase?: string; // Challenge.phases の id
+      tip?: string; // 気づき・失敗
+      record?: number; // kind=record のときの記録値
       author: string;
       authorLevel: number;
       day: number;
@@ -59,7 +63,8 @@ export type Post =
   | {
       id: string;
       type: "question";
-      vegetableId: string;
+      vegetableId: string | null;
+      challengeId?: string;
       author: string;
       title: string;
       body: string;
@@ -86,45 +91,39 @@ export type Recipe = {
   ingredients: string[];
   steps: string[];
   usedOwnHarvest: boolean;
+  challengeId?: string;
+  likes?: number; // ダミー
 };
 
-export type Listing = {
-  id: string;
-  vegetableId: string;
-  amount: string; // "[量]"
-  seller: string;
-  sellerType: "grower" | "producer"; // 育てた人 / 生産者バッジ
-  diaryCount: number;
-  delivery: { ship: boolean; handoffArea: string | null };
-  distanceKm: number;
-  price: number; // ダミー
-};
+// チャレンジ：運営がテーマ（問い）を出し、参加者が過程を投稿する
+export type ChallengeKind = "grow" | "record" | "recipe"; // 育ててみる / 数で記録 / レシピを考える
+export type ChallengeStatus = "open" | "upcoming" | "ended";
 
-export type ChefShop = {
+export type Challenge = {
   id: string;
-  name: string; // "[店舗名]"
-  vegetableId: string;
-  course: string;
-};
-
-export type ProjectPlan = {
-  id: string;
-  kind: "personal" | "corporate";
-  label: string; // "¥[金額]" / "企業向け"
+  kind: ChallengeKind;
+  status: ChallengeStatus;
   title: string;
-  description: string;
-};
-
-export type Project = {
-  id: string;
-  title: string;
-  raised: number; // ダミー
-  goal: number; // ダミー
-  supporters: number;
-  daysLeft: number;
-  seedsDelivered: number;
-  plans: ProjectPlan[];
-  next: { title: string; description: string };
+  question: string; // 問い
+  lead: string; // ひとこと説明
+  vegetableId: string | null; // 図鑑の野菜（ない場合は art で描く）
+  art: { shape: VegShape; color: VegColor };
+  period: { start: string; end: string }; // ダミー
+  daysLeft: number; // ダミー（open: 終了まで / upcoming: 開始まで）
+  participants: number; // ダミー
+  postsCount: number; // 記録・レシピの件数（ダミー）
+  beginnerOk: boolean;
+  planterOk: boolean;
+  rules: string[];
+  phases: { id: string; label: string }[]; // 記録の区切り（タイムラインの見出し）
+  kit: {
+    title: string;
+    includes: string[];
+    price: number; // ぐるたね価格（ダミー）
+    points: number; // ダミー
+  } | null;
+  record?: { unit: string; label: string; buckets: { label: string; count: number }[] }; // kind=record
+  findings?: { heading: string; body: string; sources: number }[]; // わかったこと（投稿から作るまとめ）
 };
 
 export type Live = {

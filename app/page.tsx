@@ -3,13 +3,11 @@ import { Screen } from "@/components/layout/Screen";
 import { TabHeader, HeaderIconLink } from "@/components/layout/Headers";
 import { ButtonLink } from "@/components/ui/Button";
 import { LiveBadge } from "@/components/ui/Badge";
-import { ProgressBar } from "@/components/ui/ProgressBar";
 import { Section, Card } from "@/components/ui/Section";
 import { Illust } from "@/components/illust/Illust";
 import { VegCard } from "@/components/veg/VegCard";
 import { Icon } from "@/components/ui/Icon";
-import { getVegetable, live, projects, vegetables } from "@/lib/data";
-import { pct } from "@/lib/format";
+import { challenges, getVegetable, live, vegetables } from "@/lib/data";
 
 export const revalidate = 86400; // 「今月まける種」を日ごとに更新
 
@@ -23,7 +21,7 @@ export default function HomePage() {
   const liveVeg = getVegetable(live.vegetableId) ?? vegetables[0];
   const today = vegetables.filter((v) => v.featuredToday).slice(0, 3);
   const seed = seedOfThisMonth();
-  const project = projects[0];
+  const challenge = challenges.find((c) => c.status === "open") ?? challenges[0];
 
   return (
     <Screen
@@ -89,20 +87,21 @@ export default function HomePage() {
         </Link>
       </div>
 
-      {/* おすそわけ・応援への入口 */}
-      <nav aria-label="おすそわけと応援" className="mt-4 grid grid-cols-2 gap-3 px-4">
-        <Link href="/market" className="flex min-h-28 flex-col rounded-2xl border-2 border-line bg-paper p-4 transition hover:bg-wash">
-          <span className="text-lg font-bold">おすそわけ</span>
-          <span className="mt-2 text-sm text-muted">育った野菜を買う</span>
-        </Link>
-        <Link href="/support" className="flex min-h-28 flex-col rounded-2xl border-2 border-line bg-paper p-4 transition hover:bg-wash">
-          <span className="text-lg font-bold">子ども食堂へ</span>
-          <span className="mt-3">
-            <ProgressBar value={project.raised} max={project.goal} label="子ども食堂への応援プロジェクトの達成率" />
+      {/* 開催中のチャレンジ（ホームの作り直しは後で） */}
+      <div className="mt-4 px-4">
+        <Link
+          href={`/challenge/${challenge.id}`}
+          className="flex items-center gap-4 rounded-2xl border-2 border-line bg-paper p-4 transition hover:bg-wash"
+        >
+          <Illust kind="veg" veg={challenge.art} label={challenge.title} className="size-20 shrink-0" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-bold text-accent">開催中のチャレンジ</span>
+            <span className="block font-bold">{challenge.title}</span>
+            <span className="block text-sm text-muted">参加 {challenge.participants}人・残り {challenge.daysLeft}日</span>
           </span>
-          <span className="mt-2 text-sm text-muted">達成 {pct(project.raised, project.goal)}%</span>
+          <Icon name="chevron" className="size-5 shrink-0 text-muted" />
         </Link>
-      </nav>
+      </div>
     </Screen>
   );
 }

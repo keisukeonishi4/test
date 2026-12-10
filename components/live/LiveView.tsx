@@ -44,9 +44,6 @@ export function LiveView({ live, veg }: { live: Live; veg: Vegetable }) {
               {live.chef}（{live.shop}）
             </p>
           </div>
-          <ButtonLink href="/market#chef-shops" variant="outline" size="sm" className="shrink-0">
-            お店を見る
-          </ButtonLink>
         </div>
 
         <Poll poll={live.poll} />

@@ -116,5 +116,136 @@
     "likes": 32,
     "comments": 7,
     "createdAt": "2026/11/22"
+  },
+  {
+    "id": "cd-negi-1",
+    "type": "diary",
+    "vegetableId": null,
+    "challengeId": "ch-negi",
+    "phase": "harvest",
+    "author": "[ニックネーム]",
+    "authorLevel": 2,
+    "day": 21,
+    "body": "[本文：3回目の収穫。前より細くなってきた]",
+    "tip": "[気づき：水を毎日替えると伸びがよかった]",
+    "photoLabel": "チャレンジの記録写真",
+    "likes": 24,
+    "comments": 5,
+    "createdAt": "2026/12/08",
+    "record": 3
+  },
+  {
+    "id": "cd-negi-2",
+    "type": "diary",
+    "vegetableId": null,
+    "challengeId": "ch-negi",
+    "phase": "regrow",
+    "author": "[ニックネーム]",
+    "authorLevel": 1,
+    "day": 9,
+    "body": "[本文：切ったところから2cm伸びた]",
+    "tip": "[失敗：日当たりの悪い場所に置いたら伸びが止まった]",
+    "photoLabel": "チャレンジの記録写真",
+    "likes": 11,
+    "comments": 2,
+    "createdAt": "2026/12/06"
+  },
+  {
+    "id": "cd-negi-3",
+    "type": "diary",
+    "vegetableId": null,
+    "challengeId": "ch-negi",
+    "phase": "set",
+    "author": "[ニックネーム]",
+    "authorLevel": 1,
+    "day": 1,
+    "body": "[本文：根元を5cm残してプランターに植えた]",
+    "tip": "[気づき：根を少し切りそろえた]",
+    "photoLabel": "チャレンジの記録写真",
+    "likes": 8,
+    "comments": 1,
+    "createdAt": "2026/12/01"
+  },
+  {
+    "id": "cd-daikon-1",
+    "type": "diary",
+    "vegetableId": "veg-b",
+    "challengeId": "ch-daikon",
+    "phase": "thin",
+    "author": "[ニックネーム]",
+    "authorLevel": 2,
+    "day": 18,
+    "body": "[本文：3本から1本に間引いた]",
+    "tip": "[失敗：間引くのが遅れて根が曲がった]",
+    "photoLabel": "チャレンジの記録写真",
+    "likes": 15,
+    "comments": 4,
+    "createdAt": "2026/12/05"
+  },
+  {
+    "id": "cd-daikon-2",
+    "type": "diary",
+    "vegetableId": "veg-b",
+    "challengeId": "ch-daikon",
+    "phase": "sow",
+    "author": "[ニックネーム]",
+    "authorLevel": 1,
+    "day": 1,
+    "body": "[本文：1か所に3粒ずつまいた]",
+    "tip": "[気づき：まく前に土を深く耕した]",
+    "photoLabel": "チャレンジの記録写真",
+    "likes": 9,
+    "comments": 1,
+    "createdAt": "2026/11/18"
+  },
+  {
+    "id": "cd-turnip-1",
+    "type": "diary",
+    "vegetableId": "veg-a",
+    "challengeId": "ch-turnip",
+    "phase": "harvest",
+    "author": "[ニックネーム]",
+    "authorLevel": 3,
+    "day": 58,
+    "body": "[本文：プランターでも収穫できた]",
+    "tip": "[気づき：深めのプランターのほうが形がそろった]",
+    "photoLabel": "チャレンジの記録写真",
+    "likes": 32,
+    "comments": 6,
+    "createdAt": "2026/06/20"
+  },
+  {
+    "id": "cq-negi-1",
+    "type": "question",
+    "vegetableId": null,
+    "challengeId": "ch-negi",
+    "author": "[ニックネーム]",
+    "title": "2回目から根元が茶色くなってきました",
+    "body": "[質問の本文]",
+    "createdAt": "2026/12/04",
+    "answers": [
+      {
+        "author": "[ニックネーム]",
+        "badge": "grower",
+        "body": "[回答：水を替える頻度の話]"
+      }
+    ]
+  },
+  {
+    "id": "cq-daikon-1",
+    "type": "question",
+    "vegetableId": "veg-b",
+    "challengeId": "ch-daikon",
+    "author": "[ニックネーム]",
+    "title": "間引いた葉は食べられますか？",
+    "body": "[質問の本文]",
+    "createdAt": "2026/12/02",
+    "answers": [
+      {
+        "author": "[生産者名]",
+        "badge": "producer",
+        "body": "[回答：間引き菜の食べ方]"
+      }
+    ]
   }
 ]
