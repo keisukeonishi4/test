@@ -48,7 +48,7 @@ function Grow({ veg }: { veg: Vegetable }) {
           </div>
         ))}
       </dl>
-      <TextLink href="/community?tab=grow" className="mt-3">
+      <TextLink href="/community?tab=summary" className="mt-3">
         みんなの育て方まとめを読む
       </TextLink>
     </div>
@@ -109,24 +109,24 @@ function Growers({ veg, diaries }: { veg: Vegetable; diaries: Diary[] }) {
   return (
     <div className="space-y-3 pt-4">
       <p className="text-muted">{veg.growersCount}人が{veg.name}を育てています。</p>
-      {diaries.length === 0 && <p className="rounded-xl bg-wash p-4 text-sm">まだ栽培日記がありません。</p>}
+      {diaries.length === 0 && <p className="rounded-xl bg-wash p-4 text-sm">まだ記録がありません。</p>}
       <ul className="space-y-3">
         {diaries.map((d) => (
           <li key={d.id}>
-            <Link href="/community?tab=grow" className="flex items-center gap-3 rounded-2xl border-2 border-line p-3 hover:bg-wash">
+            <Link href={d.challengeId ? `/challenge/${d.challengeId}` : "/community"} className="flex items-center gap-3 rounded-2xl border-2 border-line p-3 hover:bg-wash">
               <Illust kind="sprout" label="成長記録" className="size-16 shrink-0" />
               <span className="min-w-0 flex-1">
                 <span className="block font-bold">
                   {d.author} <span className="text-sm font-normal text-muted">種守 Lv.{d.authorLevel}</span>
                 </span>
-                <span className="block text-sm text-muted">栽培日記・{d.day}日目</span>
+                <span className="block text-sm text-muted">{d.challengeId ? "チャレンジの記録" : "記録"}・{d.day}日目</span>
                 <span className="block truncate text-sm">{d.body}</span>
               </span>
             </Link>
           </li>
         ))}
       </ul>
-      <TextLink href="/community?tab=grow">みんなの栽培日記を見る</TextLink>
+      <TextLink href="/community">みんなの記録を見る</TextLink>
     </div>
   );
 }

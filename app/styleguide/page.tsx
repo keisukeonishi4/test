@@ -10,7 +10,9 @@ import { ProgressBar } from "@/components/ui/ProgressBar";
 import { Card } from "@/components/ui/Section";
 import { ChipDemo, SegmentedDemo, TabsDemo } from "./Demo";
 import { Illust, type IllustKind } from "@/components/illust/Illust";
-import { vegetables } from "@/lib/data";
+import { challenges, vegetables } from "@/lib/data";
+import { ChallengeCard } from "@/components/challenge/ChallengeCard";
+import { RecordBoard } from "@/components/challenge/RecordBoard";
 
 export const metadata: Metadata = { title: "共通パーツ" };
 
@@ -27,11 +29,11 @@ const scenes: [IllustKind, string][] = [
   ["section", "断面"],
   ["field", "畑"],
   ["dish", "料理"],
-  ["live", "ライブ（シェフ×収穫）"],
+  ["live", "ライブ配信"],
   ["seed", "種袋"],
   ["market", "収穫野菜"],
   ["kids", "子ども食堂の食卓"],
-  ["sprout", "栽培日記"],
+  ["sprout", "チャレンジの記録"],
   ["map", "地図"],
   ["chef", "シェフ"],
 ];
@@ -128,6 +130,10 @@ export default function StyleguidePage() {
           </div>
           <p className="mt-2 text-sm text-muted">達成 62%</p>
         </Card>
+      </Block>
+      <Block title="チャレンジ：カード・記録の分布">
+        <ChallengeCard challenge={challenges[0]} />
+        {challenges[0].record && <RecordBoard record={challenges[0].record} />}
       </Block>
     </Screen>
   );

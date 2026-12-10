@@ -4,15 +4,15 @@ import { Screen } from "@/components/layout/Screen";
 import { TabHeader } from "@/components/layout/Headers";
 import { CommunityView } from "@/components/community/CommunityView";
 import { PostButton } from "@/components/community/PostButton";
-import { posts, recipes, vegetables } from "@/lib/data";
+import { challenges, posts, recipes, vegetables } from "@/lib/data";
 
-export const metadata: Metadata = { title: "みんなの畑と台所" };
+export const metadata: Metadata = { title: "みんなの記録" };
 
 export default function CommunityPage() {
   return (
-    <Screen bg="wash" header={<TabHeader title="みんなの畑と台所" actions={<PostButton vegetables={vegetables} />} />}>
+    <Screen bg="wash" header={<TabHeader title="みんなの記録" actions={<PostButton challenges={challenges} />} />}>
       <Suspense>
-        <CommunityView posts={posts} recipes={recipes} vegetables={vegetables} />
+        <CommunityView posts={posts} recipes={recipes} vegetables={vegetables} challenges={challenges} />
       </Suspense>
     </Screen>
   );

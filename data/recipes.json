@@ -5,8 +5,8 @@
       "veg-a"
     ],
     "title": "[野菜名A]のまるごとロースト",
-    "author": "[シェフ名]",
-    "byChef": true,
+    "author": "[ニックネーム]",
+    "byChef": false,
     "ingredients": [
       "[野菜名A]",
       "[材料]",

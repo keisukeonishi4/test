@@ -9,7 +9,7 @@ export const rarityLabel = (r: Vegetable["rarity"]) => ({ 1: "低", 2: "中", 3:
 export const pct = (v: number, max: number) => Math.round((v / max) * 100);
 
 // ポイント（ダミー）
-export const POINTS = { recipe: 50, recipePick: 300 } as const;
+export const POINTS = { recipe: 50, record: 20 } as const;
 
 // チャレンジの開催状況（daysLeft はダミー）
 export const challengeStatusText = (c: { status: "open" | "upcoming" | "ended"; daysLeft: number }) =>

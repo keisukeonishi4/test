@@ -4,12 +4,18 @@ import { useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { POINTS } from "@/lib/format";
-import type { Vegetable } from "@/lib/types";
+import { useJoinedIds } from "@/lib/mock-store";
+import type { Challenge } from "@/lib/types";
 
-type Step = "menu" | "diary" | "question" | "done";
+type Step = "menu" | "question" | "done";
 
 // ヘッダーの「＋投稿する」。何を投稿するかを選ぶダイアログ（投稿はモック）
-export function PostButton({ vegetables }: { vegetables: Vegetable[] }) {
+export function PostButton({ challenges }: { challenges: Challenge[] }) {
+  const joinedIds = useJoinedIds();
+  // 開催中のチャレンジ。参加中を先に並べる
+  const sorted = challenges
+    .filter((c) => c.status === "open")
+    .sort((a, b) => Number(joinedIds.includes(b.id)) - Number(joinedIds.includes(a.id)));
   const ref = useRef<HTMLDialogElement>(null);
   const [step, setStep] = useState<Step>("menu");
   const [doneMsg, setDoneMsg] = useState("");
@@ -44,8 +50,7 @@ export function PostButton({ vegetables }: { vegetables: Vegetable[] }) {
           <div className="flex items-center justify-between">
             <h2 id="post-dialog-title" className="text-lg font-bold">
               {step === "menu" && "何を投稿しますか？"}
-              {step === "diary" && "栽培日記を書く"}
-              {step === "question" && "質問する"}
+              {step === "question" && "つまずきを質問する"}
               {step === "done" && "投稿しました"}
             </h2>
             <button type="button" onClick={close} aria-label="閉じる" className="flex size-11 items-center justify-center rounded-full hover:bg-wash">
@@ -54,63 +59,65 @@ export function PostButton({ vegetables }: { vegetables: Vegetable[] }) {
           </div>
 
           {step === "menu" && (
-            <ul className="space-y-2">
-              <li>
-                <MenuItem onClick={() => setStep("diary")} title="栽培日記を書く" sub="今日の様子や工夫を記録。育て方まとめにも役立ちます" />
-              </li>
-              <li>
-                <Link href="/recipe/new" className="flex min-h-16 items-center gap-3 rounded-xl border-2 border-line p-3 hover:bg-wash">
-                  <span className="flex-1">
-                    <span className="block font-bold">レシピを投稿する</span>
-                    <span className="block text-sm text-muted">投稿で {POINTS.recipe}pt</span>
-                  </span>
-                  <Icon name="chevron" className="size-5 text-muted" />
-                </Link>
-              </li>
-              <li>
-                <MenuItem onClick={() => setStep("question")} title="質問する" sub="育てる仲間と生産者が答えてくれます" />
-              </li>
-            </ul>
+            <div className="space-y-4">
+              <section aria-labelledby="post-ch" className="space-y-2">
+                <h3 id="post-ch" className="text-sm font-bold">
+                  チャレンジに記録する
+                </h3>
+                <ul className="space-y-2">
+                  {sorted.map((c) => (
+                    <li key={c.id}>
+                      <Link
+                        href={c.kind === "recipe" ? `/recipe/new?challenge=${c.id}` : `/challenge/${c.id}/post`}
+                        className="flex min-h-16 items-center gap-3 rounded-xl border-2 border-line p-3 hover:bg-wash"
+                      >
+                        <span className="min-w-0 flex-1">
+                          <span className="block font-bold">{c.title}</span>
+                          <span className="block text-sm text-muted">
+                            {joinedIds.includes(c.id) ? "参加中・" : ""}
+                            {c.kind === "recipe" ? `レシピを投稿で ${POINTS.recipe}pt` : `記録を投稿で ${POINTS.record}pt`}
+                          </span>
+                        </span>
+                        <Icon name="chevron" className="size-5 shrink-0 text-muted" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+              <MenuItem onClick={() => setStep("question")} title="つまずきを質問する" sub="参加者や生産者が答えます" />
+            </div>
           )}
 
-          {(step === "diary" || step === "question") && (
+          {step === "question" && (
             <form
               className="space-y-3"
               onSubmit={(e) => {
                 e.preventDefault();
-                finish(step === "diary" ? "栽培日記を投稿しました（モック）。" : "質問を投稿しました（モック）。回答がつくとお知らせします。");
+                finish("質問を投稿しました（モック）。回答がつくとお知らせします。");
               }}
             >
               <div>
-                <label htmlFor="post-veg" className="mb-1 block text-sm font-bold">
-                  野菜
+                <label htmlFor="post-ch-select" className="mb-1 block text-sm font-bold">
+                  チャレンジ
                 </label>
-                <select id="post-veg" className="min-h-12 w-full rounded-xl border-2 border-strong bg-paper px-3">
-                  {vegetables.map((v) => (
-                    <option key={v.id}>{v.name}</option>
+                <select id="post-ch-select" className="min-h-12 w-full rounded-xl border-2 border-strong bg-paper px-3">
+                  {sorted.map((c) => (
+                    <option key={c.id}>{c.title}</option>
                   ))}
                 </select>
               </div>
-              {step === "question" && (
-                <div>
-                  <label htmlFor="post-title" className="mb-1 block text-sm font-bold">
-                    質問のタイトル
-                  </label>
-                  <input id="post-title" required className="min-h-12 w-full rounded-xl border-2 border-strong px-3" placeholder="例：葉が黄色くなってきました" />
-                </div>
-              )}
+              <div>
+                <label htmlFor="post-title" className="mb-1 block text-sm font-bold">
+                  質問のタイトル
+                </label>
+                <input id="post-title" required className="min-h-12 w-full rounded-xl border-2 border-strong px-3" placeholder="例：根元が茶色くなってきました" />
+              </div>
               <div>
                 <label htmlFor="post-body" className="mb-1 block text-sm font-bold">
-                  {step === "diary" ? "今日の様子・工夫したこと" : "くわしく"}
+                  くわしく
                 </label>
                 <textarea id="post-body" required rows={4} className="w-full rounded-xl border-2 border-strong p-3" />
               </div>
-              {step === "diary" && (
-                <button type="button" className="flex min-h-12 w-full items-center justify-center gap-1 rounded-xl border-2 border-dashed border-strong text-muted">
-                  <Icon name="plus" className="size-5" />
-                  写真を追加（モック）
-                </button>
-              )}
               <div className="flex gap-2">
                 <Button variant="secondary" onClick={() => setStep("menu")} className="flex-1">
                   戻る

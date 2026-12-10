@@ -1,16 +1,19 @@
 {
   "nickname": "[ニックネーム]",
   "level": 2,
-  "nextWantCount": 3,
   "points": 1200,
   "grownCount": 2,
-  "growing": [
+  "challenges": [
     {
-      "vegetableId": "veg-a",
+      "challengeId": "ch-daikon",
       "day": 24,
-      "nextTask": "追肥",
-      "nextDate": "2026/12/02"
+      "records": 4,
+      "nextTask": "間引き",
+      "nextDate": "2026/12/12"
     }
+  ],
+  "completed": [
+    "ch-turnip"
   ],
   "collection": [
     {
@@ -37,21 +40,21 @@
   "history": [
     {
       "id": "h-1",
-      "label": "[野菜名A]の種（EC）",
-      "date": "2026/10/05",
-      "points": 19
+      "label": "[野菜名A] 育て比べセット（ぐるたね）",
+      "date": "2026/03/02",
+      "points": 64
     },
     {
       "id": "h-2",
       "label": "[野菜名B] チャレンジセット（ぐるたね）",
-      "date": "2026/10/18",
-      "points": null
+      "date": "2026/10/05",
+      "points": 34
     },
     {
       "id": "h-3",
-      "label": "レシピ投稿",
-      "date": "2026/11/03",
-      "points": 50
+      "label": "チャレンジの記録 4件",
+      "date": "2026/12/05",
+      "points": 80
     }
   ]
 }

@@ -129,10 +129,11 @@ export type Challenge = {
 export type Live = {
   id: string;
   isLive: boolean;
+  challengeId: string; // このライブで取り上げるチャレンジ
   title: string;
   homeTitle: string;
-  chef: string;
-  shop: string;
+  host: string; // "[生産者名]"
+  hostRole: string;
   vegetableId: string;
   viewers: number;
   poll: {
@@ -141,10 +142,11 @@ export type Live = {
   };
   products: {
     id: string;
-    kind: "seed" | "harvest";
+    kind: "seed" | "kit";
     title: string;
     note: string;
     price: number; // ダミー
+    href: string;
   }[];
   comments: { author: string; body: string }[];
 };
@@ -152,10 +154,10 @@ export type Live = {
 export type User = {
   nickname: string;
   level: number;
-  nextWantCount: number;
   points: number;
   grownCount: number;
-  growing: { vegetableId: string; day: number; nextTask: string; nextDate: string }[];
+  challenges: { challengeId: string; day: number; records: number; nextTask: string; nextDate: string }[]; // 参加中（ダミー）
+  completed: string[]; // 達成したチャレンジ
   collection: { vegetableId: string; collected: boolean }[];
   history: { id: string; label: string; date: string; points: number | null }[];
 };

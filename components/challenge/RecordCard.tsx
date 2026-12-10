@@ -2,7 +2,7 @@
 import { Illust } from "@/components/illust/Illust";
 import { Icon } from "@/components/ui/Icon";
 import { Avatar } from "@/components/community/Avatar";
-import { toggleIn, useMock } from "@/lib/mock-store";
+import { toggleIn, useMock, type MyRecord } from "@/lib/mock-store";
 import type { Challenge, Post } from "@/lib/types";
 
 type Diary = Extract<Post, { type: "diary" }>;
@@ -68,6 +68,39 @@ export function RecordCard({ post, challenge }: { post: Diary; challenge: Challe
         </button>
         <span className="inline-flex min-h-11 items-center px-1 text-sm text-muted">コメント {post.comments}</span>
       </div>
+    </article>
+  );
+}
+
+// 自分が投稿した記録（モック。このブラウザにだけ残る）
+export function MyRecordCard({ rec, challenge }: { rec: MyRecord; challenge?: Challenge }) {
+  const phase = challenge?.phases.find((p) => p.id === rec.phase);
+  return (
+    <article className="rounded-2xl border-2 border-accent-soft bg-paper p-4">
+      <header className="flex items-center gap-3">
+        <Avatar />
+        <div className="min-w-0 flex-1">
+          <p className="font-bold">あなたの記録</p>
+          <p className="text-sm text-muted">
+            {rec.day ? `${rec.day}日目・` : ""}
+            {rec.createdAt}
+          </p>
+        </div>
+        {phase && <span className="shrink-0 rounded-full border-2 border-strong px-3 py-1 text-sm">{phase.label}</span>}
+      </header>
+      {rec.record != null && challenge?.record && (
+        <p className="mt-3 inline-flex rounded-lg bg-accent-wash px-3 py-1 font-bold text-accent">
+          {challenge.record.label}：{rec.record}
+          {challenge.record.unit}
+        </p>
+      )}
+      <p className="mt-3">{rec.body}</p>
+      {rec.tip && (
+        <div className="mt-3 rounded-xl bg-wash p-3">
+          <p className="text-sm font-bold">気づき・失敗</p>
+          <p className="mt-1">{rec.tip}</p>
+        </div>
+      )}
     </article>
   );
 }

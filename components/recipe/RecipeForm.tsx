@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Chip } from "@/components/ui/Chip";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -8,19 +9,21 @@ import { MockComplete } from "@/components/MockComplete";
 import { CloseHeader } from "@/components/layout/Headers";
 import { useMock } from "@/lib/mock-store";
 import { POINTS } from "@/lib/format";
-import type { Vegetable } from "@/lib/types";
+import type { Challenge, Vegetable } from "@/lib/types";
 
 const DRAFT_KEY = "yasai-isan-recipe-draft";
 const MAX_PHOTOS = 5;
 
-type Draft = { title: string; vegIds: string[]; ingredients: string; steps: string; own: boolean };
-const empty: Draft = { title: "", vegIds: [], ingredients: "", steps: "", own: false };
+type Draft = { title: string; vegIds: string[]; point: string; ingredients: string; steps: string; own: boolean };
+const empty: Draft = { title: "", vegIds: [], point: "", ingredients: "", steps: "", own: false };
 
 const field = "w-full rounded-xl border-2 border-strong bg-paper px-4 placeholder:text-muted";
 
-export function RecipeForm({ vegetables }: { vegetables: Vegetable[] }) {
+export function RecipeForm({ vegetables, challenges }: { vegetables: Vegetable[]; challenges: Challenge[] }) {
   const { update } = useMock();
-  const [d, setD] = useState<Draft>(empty);
+  const chId = useSearchParams().get("challenge");
+  const ch = challenges.find((c) => c.id === chId && c.kind === "recipe" && c.status === "open");
+  const [d, setD] = useState<Draft>(() => (ch?.vegetableId ? { ...empty, vegIds: [ch.vegetableId] } : empty));
   const [photos, setPhotos] = useState<string[]>([]);
   const [showAll, setShowAll] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
@@ -30,7 +33,7 @@ export function RecipeForm({ vegetables }: { vegetables: Vegetable[] }) {
   useEffect(() => {
     try {
       const raw = sessionStorage.getItem(DRAFT_KEY);
-      if (raw) setD({ ...empty, ...JSON.parse(raw) });
+      if (raw && !ch) setD({ ...empty, ...JSON.parse(raw) });
     } catch {
       /* noop */
     }
@@ -57,7 +60,11 @@ export function RecipeForm({ vegetables }: { vegetables: Vegetable[] }) {
     if (d.vegIds.length === 0) errs.push("使った野菜遺産を1つ以上選んでください");
     setErrors(errs);
     if (errs.length) return;
-    update((s) => ({ ...s, earnedPoints: s.earnedPoints + POINTS.recipe }));
+    update((s) => ({
+      ...s,
+      earnedPoints: s.earnedPoints + POINTS.recipe,
+      joined: ch && !s.joined.includes(ch.id) ? [...s.joined, ch.id] : s.joined,
+    }));
     try {
       sessionStorage.removeItem(DRAFT_KEY);
     } catch {
@@ -70,7 +77,7 @@ export function RecipeForm({ vegetables }: { vegetables: Vegetable[] }) {
   const header = (
     <CloseHeader
       title="レシピを投稿"
-      closeHref="/community?tab=cook"
+      closeHref={ch ? `/challenge/${ch.id}` : "/community?tab=recipes"}
       action={
         !done && (
           <button type="button" onClick={saveDraft} className="min-h-11 px-3 text-muted hover:text-ink">
@@ -87,11 +94,10 @@ export function RecipeForm({ vegetables }: { vegetables: Vegetable[] }) {
       {header}
       <MockComplete
         title={`投稿しました！ ${POINTS.recipe}pt 獲得`}
-        primary={{ href: "/community?tab=cook", label: "みんなのレシピを見る" }}
+        primary={{ href: ch ? `/challenge/${ch.id}` : "/community?tab=recipes", label: "みんなのレシピを見る" }}
         secondary={{ href: "/mypage", label: "マイページでポイントを確認" }}
       >
-        「{d.title}」を投稿しました（モック）。シェフの「今月のピック」に選ばれると、さらに {POINTS.recipePick}pt
-        とライブでの紹介があります。
+        「{d.title}」を投稿しました（モック）。{ch ? `「${ch.title}」で、いいねが多かったレシピは次のライブで紹介します。` : ""}
       </MockComplete>
       </>
     );
@@ -107,10 +113,17 @@ export function RecipeForm({ vegetables }: { vegetables: Vegetable[] }) {
       </span>
 
       <form id="recipe-form" onSubmit={submit} noValidate className="space-y-6 px-4 pt-4">
-        <p className="rounded-2xl bg-accent-wash p-4 text-sm">
-          投稿で <strong>{POINTS.recipe}pt</strong>。シェフの「今月のピック」に選ばれると <strong>{POINTS.recipePick}pt</strong>
-          ＋ライブで紹介
-        </p>
+        <div className="rounded-2xl bg-accent-wash p-4">
+          {ch && (
+            <>
+              <p className="text-sm font-bold text-accent">{ch.title}</p>
+              <p className="mt-1 font-bold">問い：{ch.question}</p>
+            </>
+          )}
+          <p className={ch ? "mt-2 text-sm" : "text-sm"}>
+            投稿で <strong>{POINTS.recipe}pt</strong>。いいねが多かったレシピは、ライブで紹介します
+          </p>
+        </div>
 
         {errors.length > 0 && (
           <div role="alert" className="rounded-xl border-2 border-ink bg-wash p-3 text-sm font-bold">
@@ -182,6 +195,19 @@ export function RecipeForm({ vegetables }: { vegetables: Vegetable[] }) {
         </fieldset>
 
         <div>
+          <label htmlFor="r-point" className="mb-2 block font-bold">
+            活かした個性
+          </label>
+          <input
+            id="r-point"
+            value={d.point}
+            onChange={(e) => set("point", e.target.value)}
+            placeholder="例：皮のほろ苦さを残した"
+            className={`${field} min-h-12`}
+          />
+        </div>
+
+        <div>
           <label htmlFor="r-ing" className="mb-2 block font-bold">
             材料
           </label>
@@ -216,7 +242,7 @@ export function RecipeForm({ vegetables }: { vegetables: Vegetable[] }) {
             onChange={(e) => set("own", e.target.checked)}
             className="size-6 accent-accent"
           />
-          自分で育てた野菜を使った（栽培日記とつなぐ）
+          自分で育てた野菜を使った（チャレンジの記録とつなぐ）
         </label>
       </form>
 

@@ -18,7 +18,7 @@ export default async function BuyCompletePage({ params }: { params: Promise<{ id
         primary={{ href: "/mypage", label: "マイページで確認する" }}
         secondary={{ href: `/zukan/${veg.id}`, label: "図鑑に戻る" }}
       >
-        {veg.name}の種（{yen(veg.seed.ecPrice)}）を購入しました（モック）。{veg.seed.ecPoints}pt が付与され、購入履歴と栽培日記に登録されます。種まき時期になったらお知らせします。
+        {veg.name}の種（{yen(veg.seed.ecPrice)}）を購入しました（モック）。ぐるたねで購入しました。{veg.seed.ecPoints}pt が付与され、購入履歴に登録されます。参加中のチャレンジがあれば、記録とつながります。種まき時期になったらお知らせします。
       </MockComplete>
     </Screen>
   );

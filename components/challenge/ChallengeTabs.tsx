@@ -5,7 +5,8 @@ import { Chip } from "@/components/ui/Chip";
 import { QuestionCard, RecipeCard } from "@/components/community/Cards";
 import type { Challenge, Post, Recipe, Vegetable } from "@/lib/types";
 import { RecordBoard } from "./RecordBoard";
-import { RecordCard } from "./RecordCard";
+import { MyRecordCard, RecordCard } from "./RecordCard";
+import { useMock } from "@/lib/mock-store";
 
 type Diary = Extract<Post, { type: "diary" }>;
 type Question = Extract<Post, { type: "question" }>;
@@ -38,6 +39,8 @@ export function ChallengeTabs({
   const current = useQueryTab("tab", items.map((i) => i.id), "posts");
   const [phase, setPhase] = useState<string | null>(null);
   const shown = diaries.filter((d) => !phase || d.phase === phase);
+  const { state } = useMock();
+  const mine = state.myRecords.filter((r) => r.challengeId === ch.id && (!phase || r.phase === phase));
 
   return (
     <Tabs items={items} current={current} label="チャレンジの投稿" className="mt-8">
@@ -55,10 +58,13 @@ export function ChallengeTabs({
                 </Chip>
               ))}
             </div>
+            {mine.map((r) => (
+              <MyRecordCard key={r.id} rec={r} challenge={ch} />
+            ))}
             {shown.map((d) => (
               <RecordCard key={d.id} post={d} challenge={ch} />
             ))}
-            {shown.length === 0 && <p className="py-6 text-center text-muted">この段階の記録はまだありません。</p>}
+            {shown.length + mine.length === 0 && <p className="py-6 text-center text-muted">この段階の記録はまだありません。</p>}
           </>
         )}
 

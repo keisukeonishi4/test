@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Chip } from "@/components/ui/Chip";
 import { Segmented, useQueryValue } from "@/components/ui/Segmented";
-import { useMock } from "@/lib/mock-store";
+import { useJoinedIds } from "@/lib/mock-store";
 import { challengeKindLabel } from "@/lib/labels";
 import type { Challenge, ChallengeKind, ChallengeStatus } from "@/lib/types";
 import { ChallengeCard } from "./ChallengeCard";
@@ -16,9 +16,9 @@ export function ChallengeList({ challenges }: { challenges: Challenge[] }) {
   const status = useQueryValue("status", STATUSES, "open");
   const [kind, setKind] = useState<ChallengeKind | null>(null);
   const [beginner, setBeginner] = useState(false);
-  const { state } = useMock();
+  const joinedIds = useJoinedIds();
 
-  const mine = challenges.filter((c) => state.joined.includes(c.id) && c.status === "open");
+  const mine = challenges.filter((c) => joinedIds.includes(c.id) && c.status === "open");
   const list = challenges.filter(
     (c) => c.status === status && (!kind || c.kind === kind) && (!beginner || c.beginnerOk),
   );
@@ -73,7 +73,7 @@ export function ChallengeList({ challenges }: { challenges: Challenge[] }) {
         <ul className="space-y-3">
           {list.map((c) => (
             <li key={c.id}>
-              <ChallengeCard challenge={c} joined={state.joined.includes(c.id)} />
+              <ChallengeCard challenge={c} joined={joinedIds.includes(c.id)} />
             </li>
           ))}
         </ul>

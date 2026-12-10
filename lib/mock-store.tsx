@@ -1,5 +1,6 @@
 "use client";
 // モックの操作状態。sessionStorage に保存（失敗しても動く）
+import { user } from "./data";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 
 type MockState = {
@@ -9,10 +10,22 @@ type MockState = {
   coupons: string[]; // 受け取った来店クーポン（store id）
   earnedPoints: number; // このセッションで付与されたポイント（ダミー）
   liked: string[]; // いいねした投稿
-  addedToWiki: string[]; // 「まとめに追加」した栽培日記
+  addedToWiki: string[]; // 「参考になった」を押した記録
   myComments: { postId: string; body: string }[]; // 自分が書いたコメント・回答
   joined: string[]; // 参加したチャレンジ
   notifyChallenges: string[]; // 開始通知を受け取るチャレンジ
+  myRecords: MyRecord[]; // 自分が投稿したチャレンジの記録（モック。送信はしない）
+};
+
+export type MyRecord = {
+  id: string;
+  challengeId: string;
+  phase: string | null;
+  day: number | null;
+  body: string;
+  tip: string;
+  record: number | null;
+  createdAt: string;
 };
 
 const initial: MockState = {
@@ -26,6 +39,7 @@ const initial: MockState = {
   myComments: [],
   joined: [],
   notifyChallenges: [],
+  myRecords: [],
 };
 
 const KEY = "yasai-isan-mock";
@@ -75,3 +89,9 @@ export function useMock() {
 
 export const toggleIn = (list: string[], id: string) =>
   list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
+
+// 参加中のチャレンジ：ダミーユーザー（user.json）の参加分＋このセッションで参加した分
+export function useJoinedIds() {
+  const { state } = useMock();
+  return [...new Set([...user.challenges.map((c) => c.challengeId), ...state.joined])];
+}

@@ -97,7 +97,7 @@ export function WikiCard({ wiki, veg }: { wiki: Wiki; veg?: Vegetable }) {
             </section>
           ))}
           {added > 0 && (
-            <p className="rounded-xl bg-accent-wash p-3 text-sm">栽培日記から {added}件 の工夫が追加候補に入っています。</p>
+            <p className="rounded-xl bg-accent-wash p-3 text-sm">チャレンジの記録から {added}件 が「参考になった」に入っています。</p>
           )}
           {veg && (
             <Link href={`/zukan/${veg.id}`} className="inline-flex min-h-11 items-center text-sm text-accent underline underline-offset-4">

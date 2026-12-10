@@ -8,9 +8,10 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { useMock } from "@/lib/mock-store";
 import { yen } from "@/lib/format";
-import type { Live, Vegetable } from "@/lib/types";
+import { Avatar } from "@/components/community/Avatar";
+import type { Challenge, Live, Vegetable } from "@/lib/types";
 
-export function LiveView({ live, veg }: { live: Live; veg: Vegetable }) {
+export function LiveView({ live, veg, challenge }: { live: Live; veg: Vegetable; challenge?: Challenge }) {
   return (
     <>
       {/* 映像（YouTube埋め込み枠） */}
@@ -37,14 +38,29 @@ export function LiveView({ live, veg }: { live: Live; veg: Vegetable }) {
 
       <div className="space-y-6 px-4 pt-4">
         <div className="flex items-center gap-3">
-          <Illust kind="chef" label={live.chef} rounded="rounded-full" className="size-14 shrink-0" />
+          <Avatar size="size-14" />
           <div className="min-w-0 flex-1">
             <h1 className="text-lg leading-snug font-bold">{live.title}</h1>
             <p className="text-sm text-muted">
-              {live.chef}（{live.shop}）
+              {live.host}（{live.hostRole}）
             </p>
           </div>
         </div>
+
+        {challenge && (
+          <Link
+            href={`/challenge/${challenge.id}`}
+            className="flex items-center gap-3 rounded-2xl border-2 border-accent bg-accent-wash p-3 hover:brightness-95"
+          >
+            <Illust kind="veg" veg={challenge.art} label={challenge.title} className="size-14 shrink-0" />
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-bold text-accent">このライブのチャレンジ</span>
+              <span className="block font-bold">{challenge.title}</span>
+              <span className="block text-sm">問い：{challenge.question}</span>
+            </span>
+            <Icon name="chevron" className="size-5 shrink-0" />
+          </Link>
+        )}
 
         <Poll poll={live.poll} />
         <Products live={live} veg={veg} />
@@ -106,7 +122,6 @@ function Poll({ poll }: { poll: Live["poll"] }) {
 }
 
 function Products({ live, veg }: { live: Live; veg: Vegetable }) {
-  const [bought, setBought] = useState<string[]>([]);
   return (
     <section aria-labelledby="products">
       <h2 id="products" className="mb-3 font-bold">
@@ -115,31 +130,16 @@ function Products({ live, veg }: { live: Live; veg: Vegetable }) {
       <ul className="space-y-3">
         {live.products.map((p) => (
           <li key={p.id} className="flex items-center gap-3 rounded-2xl border-2 border-line p-3">
-            <Illust
-              kind={p.kind === "seed" ? "seed" : "market"}
-              veg={veg.art}
-              label={p.title}
-              className="size-16 shrink-0"
-            />
+            <Illust kind="seed" veg={p.kind === "seed" ? veg.art : { shape: "daikon", color: "white" }} label={p.title} className="size-16 shrink-0" />
             <div className="min-w-0 flex-1">
               <p className="font-bold">{p.title}</p>
               <p className="text-sm text-muted">
                 {yen(p.price)}・{p.note}
               </p>
             </div>
-            {p.kind === "seed" ? (
-              <ButtonLink href={`/buy/${veg.id}?mode=ec`} size="sm">
-                購入
-              </ButtonLink>
-            ) : bought.includes(p.id) ? (
-              <span role="status" className="text-sm font-bold text-accent">
-                購入済み（モック）
-              </span>
-            ) : (
-              <Button size="sm" onClick={() => setBought((b) => [...b, p.id])}>
-                購入
-              </Button>
-            )}
+            <ButtonLink href={p.href} size="sm">
+              {p.kind === "seed" ? "購入" : "見る"}
+            </ButtonLink>
           </li>
         ))}
       </ul>
@@ -179,7 +179,7 @@ function Comments({ initial }: { initial: Live["comments"] }) {
             id="live-comment"
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder="シェフに質問する"
+            placeholder="生産者に質問する"
             className="min-h-12 min-w-0 flex-1 rounded-full border-2 border-strong px-4 placeholder:text-muted"
           />
           <Button type="submit" variant="dark" className="rounded-full">

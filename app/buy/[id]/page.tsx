@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Screen } from "@/components/layout/Screen";
 import { BackHeader } from "@/components/layout/Headers";
 import { BuyView } from "@/components/buy/BuyView";
-import { getStoresFor, getVegetable, vegetables } from "@/lib/data";
+import { getChallengesFor, getStoresFor, getVegetable, vegetables } from "@/lib/data";
 
 export const generateStaticParams = () => vegetables.map((v) => ({ id: v.id }));
 
@@ -21,7 +21,7 @@ export default async function BuyPage({ params }: { params: Promise<{ id: string
   return (
     <Screen header={<BackHeader title="種を買う" backHref={`/zukan/${veg.id}`} />} footer="none">
       <Suspense>
-        <BuyView veg={veg} stores={getStoresFor(veg)} />
+        <BuyView veg={veg} stores={getStoresFor(veg)} challenges={getChallengesFor(veg.id).filter((c) => c.status !== "ended" && c.kind !== "recipe")} />
       </Suspense>
     </Screen>
   );

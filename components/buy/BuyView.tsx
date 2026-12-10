@@ -5,7 +5,7 @@ import { Button, ButtonLink, TextLink } from "@/components/ui/Button";
 import { Illust } from "@/components/illust/Illust";
 import { Icon } from "@/components/ui/Icon";
 import { toggleIn, useMock } from "@/lib/mock-store";
-import type { Store, Vegetable } from "@/lib/types";
+import type { Challenge, Store, Vegetable } from "@/lib/types";
 import { months, yen } from "@/lib/format";
 
 const MODES = ["store", "ec"] as const;
@@ -22,7 +22,7 @@ function Otoku() {
 
 export const STOCK_NOTE = "※ 在庫状況は表示していません。在庫は店舗へお問い合わせください。";
 
-export function BuyView({ veg, stores }: { veg: Vegetable; stores: Store[] }) {
+export function BuyView({ veg, stores, challenges }: { veg: Vegetable; stores: Store[]; challenges: Challenge[] }) {
   const mode = useQueryValue<Mode>("mode", MODES, "store");
   return (
     <div className="space-y-5 px-4 pt-4">
@@ -40,11 +40,24 @@ export function BuyView({ veg, stores }: { veg: Vegetable; stores: Store[] }) {
         current={mode}
         items={[
           { id: "store", label: "近くの販売所（おトク）" },
-          { id: "ec", label: "ネットで買う" },
+          { id: "ec", label: "ぐるたね（ネット）" },
         ]}
       />
 
       {mode === "store" ? <StoreMode veg={veg} stores={stores} /> : <EcMode veg={veg} />}
+
+      {challenges.length > 0 && (
+        <section aria-labelledby="buy-challenges" className="flex flex-col items-start gap-1 rounded-2xl border-2 border-accent-soft p-4">
+          <h3 id="buy-challenges" className="font-bold">
+            この種で参加できるチャレンジ
+          </h3>
+          {challenges.map((c) => (
+            <TextLink key={c.id} href={`/challenge/${c.id}`}>
+              {c.title}
+            </TextLink>
+          ))}
+        </section>
+      )}
     </div>
   );
 }
@@ -107,13 +120,13 @@ function StoreMode({ veg, stores }: { veg: Vegetable; stores: Store[] }) {
 
       <section aria-labelledby="ec-summary" className="space-y-3 rounded-2xl bg-wash p-4">
         <h3 id="ec-summary" className="font-bold">
-          ネットで買うと
+          ぐるたねで買うと
         </h3>
         <p className="text-sm">
-          {yen(veg.seed.ecPrice)}・<strong>{veg.seed.ecPoints}pt付与</strong>・購入履歴と栽培日記が自動でつながる・種まき時期に通知
+          {yen(veg.seed.ecPrice)}・<strong>{veg.seed.ecPoints}pt付与</strong>・購入履歴が残る・チャレンジの記録とつながる・種まき時期に通知
         </p>
         <ButtonLink href={`/buy/${veg.id}?mode=ec`} size="lg" className="w-full">
-          ECで購入する
+          ぐるたねで買う
         </ButtonLink>
       </section>
     </div>
@@ -192,9 +205,9 @@ function StoreCard({
 }
 
 const BENEFITS = [
-  { title: "ポイントがたまる", body: "購入金額の5%がポイントに。レシピ投稿のポイントと合わせて使えます。" },
+  { title: "ポイントがたまる", body: "購入金額の5%がポイントに。チャレンジの記録やレシピ投稿のポイントと合わせて使えます。" },
   { title: "購入履歴が残る", body: "いつ・どの品種を買ったかをマイページでふり返れます。" },
-  { title: "栽培日記とつながる", body: "買った種がそのまま栽培日記に登録されます。" },
+  { title: "チャレンジの記録とつながる", body: "買った種やキットが、参加中のチャレンジの記録に登録されます。" },
   { title: "種まき時期に通知", body: "まきどきが来たらお知らせします。" },
 ];
 
@@ -204,11 +217,11 @@ function EcMode({ veg }: { veg: Vegetable }) {
     <div className="space-y-4">
       <section aria-labelledby="ec-price" className="space-y-4 rounded-2xl border-2 border-line p-4">
         <h3 id="ec-price" className="sr-only">
-          ネットで買う
+          ぐるたねで買う
         </h3>
         <div className="flex items-end justify-between">
           <p>
-            EC価格 <strong className="text-2xl">{yen(veg.seed.ecPrice)}</strong>
+            ぐるたね価格 <strong className="text-2xl">{yen(veg.seed.ecPrice)}</strong>
             <span className="text-sm text-muted"> / 1袋</span>
           </p>
           <p className="text-sm font-bold text-accent">{veg.seed.ecPoints * qty}pt 付与</p>
@@ -252,7 +265,7 @@ function EcMode({ veg }: { veg: Vegetable }) {
 
       <section aria-labelledby="ec-benefits">
         <h3 id="ec-benefits" className="mb-2 font-bold">
-          ネットで買うメリット
+          ぐるたねで買うメリット
         </h3>
         <ul className="space-y-2">
           {BENEFITS.map((b) => (

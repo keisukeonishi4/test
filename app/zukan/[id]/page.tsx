@@ -10,7 +10,8 @@ import { PhotoSlider } from "@/components/zukan/PhotoSlider";
 import { DetailHeaderActions } from "@/components/zukan/DetailHeaderActions";
 import { DetailTabs } from "@/components/zukan/DetailTabs";
 import { rarityLabel, seasons } from "@/lib/format";
-import { getRecipesFor, getVegetable, posts, vegetables } from "@/lib/data";
+import { getChallengesFor, getRecipesFor, getVegetable, posts, vegetables } from "@/lib/data";
+import { ChallengeCard } from "@/components/challenge/ChallengeCard";
 
 export const generateStaticParams = () => vegetables.map((v) => ({ id: v.id }));
 
@@ -24,6 +25,8 @@ export default async function ZukanDetailPage({ params }: { params: Promise<{ id
   const veg = getVegetable(id);
   if (!veg) notFound();
   const recipes = getRecipesFor(veg.id);
+  const vegChallenges = getChallengesFor(veg.id).sort((a, b) => Number(a.status === "ended") - Number(b.status === "ended"));
+  const openChallenge = vegChallenges.find((c) => c.status === "open");
   const diaries = posts.filter((p) => p.type === "diary" && p.vegetableId === veg.id) as Extract<
     (typeof posts)[number],
     { type: "diary" }
@@ -67,12 +70,32 @@ export default async function ZukanDetailPage({ params }: { params: Promise<{ id
           </ul>
         </section>
 
+        {vegChallenges.length > 0 && (
+          <section aria-labelledby="veg-challenges" className="space-y-3">
+            <h3 id="veg-challenges" className="text-lg font-bold">
+              この野菜のチャレンジ
+            </h3>
+            <ul className="space-y-3">
+              {vegChallenges.map((c) => (
+                <li key={c.id}>
+                  <ChallengeCard challenge={c} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <Suspense>
           <DetailTabs veg={veg} recipes={recipes} diaries={diaries} />
         </Suspense>
       </div>
 
       <StickyActionBar>
+        {openChallenge && (
+          <ButtonLink href={`/challenge/${openChallenge.id}`} variant="outline" size="lg" className="flex-1">
+            チャレンジへ
+          </ButtonLink>
+        )}
         <ButtonLink href={`/buy/${veg.id}`} size="lg" className="flex-1">
           育てたい（種）
         </ButtonLink>

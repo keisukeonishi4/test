@@ -3,11 +3,21 @@ import Link from "next/link";
 import { useState } from "react";
 import { Illust } from "@/components/illust/Illust";
 import { Avatar } from "@/components/community/Avatar";
-import { useMock } from "@/lib/mock-store";
-import type { User, Vegetable } from "@/lib/types";
+import { useJoinedIds, useMock } from "@/lib/mock-store";
+import { ButtonLink } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
+import { MyRecordCard } from "@/components/challenge/RecordCard";
+import type { Challenge, User, Vegetable } from "@/lib/types";
 
-export function MyPageView({ user, vegetables }: { user: User; vegetables: Vegetable[] }) {
+export function MyPageView({ user, vegetables, challenges }: { user: User; vegetables: Vegetable[]; challenges: Challenge[] }) {
   const { state, reset } = useMock();
+  const challengeOf = (id: string) => challenges.find((c) => c.id === id);
+  // 参加中：ダミーユーザーの参加分＋このセッションで参加した分
+  const joinedIds = useJoinedIds();
+  const joined = joinedIds
+    .map((id) => ({ ch: challengeOf(id), info: user.challenges.find((c) => c.challengeId === id) }))
+    .filter((x): x is { ch: Challenge; info: User["challenges"][number] | undefined } => !!x.ch && x.ch.status === "open");
+  const completed = user.completed.map(challengeOf).filter((c): c is Challenge => !!c);
   const vegOf = (id: string) => vegetables.find((v) => v.id === id);
   const points = user.points + state.earnedPoints;
   const favorites = state.favorites.map(vegOf).filter((v): v is Vegetable => !!v);
@@ -18,50 +28,99 @@ export function MyPageView({ user, vegetables }: { user: User; vegetables: Veget
         <Avatar size="size-20" />
         <div>
           <h2 className="text-2xl font-black">{user.nickname}</h2>
-          <p className="text-sm text-muted">
-            種守（たねもり）Lv.{user.level}・次に育てたい {user.nextWantCount}品種
-          </p>
+          <p className="text-sm text-muted">種守（たねもり）Lv.{user.level}</p>
         </div>
       </div>
 
       <dl className="grid grid-cols-2 gap-3">
         <div className="rounded-2xl bg-accent-wash p-4">
           <dt className="text-sm">保有ポイント</dt>
-          <dd className="mt-1 text-3xl font-black">
-            {points.toLocaleString("ja-JP")}pt
-          </dd>
+          <dd className="mt-1 text-3xl font-black">{points.toLocaleString("ja-JP")}pt</dd>
           {state.earnedPoints > 0 && <dd className="text-xs font-bold text-accent">今回 +{state.earnedPoints}pt</dd>}
         </div>
         <div className="rounded-2xl bg-wash p-4">
-          <dt className="text-sm">わたしが育てた品種</dt>
-          <dd className="mt-1 text-3xl font-black">{user.grownCount}種</dd>
+          <dt className="text-sm">達成したチャレンジ</dt>
+          <dd className="mt-1 text-3xl font-black">{completed.length}回</dd>
         </div>
       </dl>
 
-      <section aria-labelledby="growing">
-        <h3 id="growing" className="mb-3 text-lg font-bold">
-          栽培中
+      <section aria-labelledby="joined">
+        <h3 id="joined" className="mb-3 text-lg font-bold">
+          参加中のチャレンジ
         </h3>
-        <ul className="space-y-3">
-          {user.growing.map((g) => {
-            const v = vegOf(g.vegetableId);
-            return (
-              <li key={g.vegetableId} className="flex items-center gap-4 rounded-2xl border-2 border-line p-4">
-                <Illust kind="sprout" label={`${v?.name}の成長記録`} className="size-16 shrink-0" />
-                <div className="min-w-0 flex-1">
-                  <p className="font-bold">
-                    {v?.name}・{g.day}日目
-                  </p>
-                  <p className="text-sm text-muted">
-                    次の作業：{g.nextTask}（{g.nextDate}）
-                  </p>
-                </div>
-                <Link href="/community?tab=grow" className="inline-flex min-h-11 shrink-0 items-center text-accent underline underline-offset-4">
-                  日記を書く
-                </Link>
-              </li>
-            );
-          })}
+        {joined.length === 0 ? (
+          <p className="rounded-2xl bg-wash p-4">
+            まだ参加していません。
+            <Link href="/challenge" className="text-accent underline underline-offset-4">
+              チャレンジを探す
+            </Link>
+          </p>
+        ) : (
+          <ul className="space-y-3">
+            {joined.map(({ ch, info }) => {
+              const mine = state.myRecords.filter((r) => r.challengeId === ch.id).length;
+              return (
+                <li key={ch.id} className="rounded-2xl border-2 border-line p-4">
+                  <div className="flex items-center gap-4">
+                    <Illust kind="veg" veg={ch.art} label={ch.title} className="size-16 shrink-0" />
+                    <div className="min-w-0 flex-1">
+                      <Link href={`/challenge/${ch.id}`} className="font-bold underline-offset-4 hover:underline">
+                        {ch.title}
+                      </Link>
+                      <p className="text-sm text-muted">
+                        {info ? `${info.day}日目・` : ""}あなたの記録 {(info?.records ?? 0) + mine}件・残り{ch.daysLeft}日
+                      </p>
+                      {info && (
+                        <p className="text-sm">
+                          次の作業：{info.nextTask}（{info.nextDate}）
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                  <ButtonLink
+                    href={ch.kind === "recipe" ? `/recipe/new?challenge=${ch.id}` : `/challenge/${ch.id}/post`}
+                    size="sm"
+                    className="mt-3 w-full"
+                  >
+                    {ch.kind === "recipe" ? "レシピを投稿する" : "記録を投稿する"}
+                  </ButtonLink>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
+
+      {state.myRecords.length > 0 && (
+        <section aria-labelledby="my-records" className="space-y-3">
+          <h3 id="my-records" className="text-lg font-bold">
+            今回投稿した記録
+          </h3>
+          {state.myRecords.map((r) => (
+            <MyRecordCard key={r.id} rec={r} challenge={challengeOf(r.challengeId)} />
+          ))}
+        </section>
+      )}
+
+      <section aria-labelledby="completed">
+        <h3 id="completed" className="mb-3 text-lg font-bold">
+          達成したチャレンジ
+        </h3>
+        <ul className="space-y-2">
+          {completed.map((ch) => (
+            <li key={ch.id}>
+              <Link
+                href={`/challenge/${ch.id}?tab=findings`}
+                className="flex min-h-14 items-center gap-3 rounded-2xl border-2 border-accent-soft p-3 hover:bg-wash"
+              >
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent text-white">
+                  <Icon name="check" className="size-6" />
+                </span>
+                <span className="min-w-0 flex-1 font-bold">{ch.title}</span>
+                <Icon name="chevron" className="size-5 shrink-0 text-muted" />
+              </Link>
+            </li>
+          ))}
         </ul>
       </section>
 
@@ -89,7 +148,7 @@ export function MyPageView({ user, vegetables }: { user: User; vegetables: Veget
             );
           })}
         </ul>
-        <p className="mt-2 text-sm text-muted">図鑑のバッジを集めると限定の種・ライブ招待</p>
+        <p className="mt-2 text-sm text-muted">チャレンジで育てた野菜が図鑑のバッジになります</p>
       </section>
 
       {favorites.length > 0 && (
@@ -111,7 +170,7 @@ export function MyPageView({ user, vegetables }: { user: User; vegetables: Veget
 
       <section aria-labelledby="history">
         <h3 id="history" className="mb-1 text-lg font-bold">
-          購入履歴
+          購入・ポイント履歴
         </h3>
         <ul className="divide-y-2 divide-line border-y-2 border-line">
           {user.history.map((h) => (
@@ -132,6 +191,7 @@ export function MyPageView({ user, vegetables }: { user: User; vegetables: Veget
 }
 
 function Settings({ onReset }: { onReset: () => void }) {
+  const [chOn, setChOn] = useState(true);
   const [sow, setSow] = useState(true);
   const [liveOn, setLiveOn] = useState(true);
   const [msg, setMsg] = useState("");
@@ -141,6 +201,7 @@ function Settings({ onReset }: { onReset: () => void }) {
         通知の設定
       </h3>
       <ul className="divide-y-2 divide-line border-y-2 border-line">
+        <Toggle label="チャレンジの開始・締め切りのお知らせ" checked={chOn} onChange={setChOn} />
         <Toggle label="種まき時期のお知らせ" checked={sow} onChange={setSow} />
         <Toggle label="ライブ配信のお知らせ" checked={liveOn} onChange={setLiveOn} />
       </ul>
@@ -148,7 +209,7 @@ function Settings({ onReset }: { onReset: () => void }) {
         type="button"
         onClick={() => {
           onReset();
-          setMsg("操作した内容（投票・いいね・ポイントなど）をリセットしました");
+          setMsg("操作した内容（参加・記録・いいね・ポイントなど）をリセットしました");
         }}
         className="mt-4 min-h-11 text-sm text-muted underline underline-offset-4"
       >
