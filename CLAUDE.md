@@ -70,10 +70,10 @@
 ## 画面の型
 | 型 | ヘッダー | 下部タブ | 画面下の固定ボタン | 画面 |
 |---|---|---|---|---|
-| タブ | `TabHeader`（タイトル＋操作） | あり | なし | `/` `/challenge`（予定） `/zukan` `/community` `/mypage` |
+| タブ | `TabHeader`（タイトル＋操作） | あり | なし | `/` `/challenge` `/zukan` `/community` `/mypage` |
 | 詳細 | `BackHeader`（＜＋タイトル） | なし | `StickyActionBar` | `/challenge/[id]`（参加する／記録を投稿する） `/zukan/[id]` `/buy/[id]`（固定ボタンなし） `/live`（予定） |
 | フォーム | `CloseHeader`（×＋タイトル＋右操作） | なし | `StickyActionBar` | `/recipe/new` `/challenge/[id]/post`（予定） |
 
-- 下部タブ（予定）：ホーム `/`・チャレンジ `/challenge`・図鑑 `/zukan`・みんな `/community`・マイ `/mypage`。ライブはタブから外し、チャレンジから入る。
+- 下部タブ：ホーム `/`・チャレンジ `/challenge`・図鑑 `/zukan`・みんな `/community`・マイ `/mypage`。ライブはタブから外した（今はホームから入る。チャレンジからの導線は後で）。
 - タブの切り替え状態は URL クエリ（`?tab=` / `?mode=`）に持たせる。`useSearchParams` を使う部品は `<Suspense>` で囲む。
 - `/styleguide` は共通パーツの見本ページ。新しい共通パーツを作ったらここにも並べる。

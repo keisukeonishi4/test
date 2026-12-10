@@ -21,6 +21,7 @@ const paths = {
       <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" />
     </>
   ),
+  flag: <path d="M5 21V4M5 4h11l-2 4 2 4H5" />,
   back: <path d="m15 4-8 8 8 8" />,
   close: <path d="M5 5l14 14M19 5 5 19" />,
   search: (

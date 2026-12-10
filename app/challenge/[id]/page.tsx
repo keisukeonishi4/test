@@ -36,7 +36,7 @@ export default async function ChallengeDetailPage({ params }: { params: Promise<
   const recipes = getChallengeRecipes(ch.id);
 
   return (
-    <Screen header={<BackHeader title="チャレンジ" backHref="/" />} footer="action">
+    <Screen header={<BackHeader title="チャレンジ" backHref="/challenge" />} footer="action">
       <Illust kind="veg" veg={ch.art} label={ch.title} rounded="" className="aspect-[16/9]" />
 
       <div className="space-y-6 px-4 pt-4">

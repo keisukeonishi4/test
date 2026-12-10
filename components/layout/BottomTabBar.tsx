@@ -5,7 +5,7 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 
 const tabs: { href: string; label: string; icon: IconName; match: (p: string) => boolean }[] = [
   { href: "/", label: "ホーム", icon: "home", match: (p) => p === "/" },
-  { href: "/live", label: "ライブ", icon: "live", match: (p) => p.startsWith("/live") },
+  { href: "/challenge", label: "チャレンジ", icon: "flag", match: (p) => p.startsWith("/challenge") },
   { href: "/zukan", label: "図鑑", icon: "book", match: (p) => p.startsWith("/zukan") },
   { href: "/community", label: "みんな", icon: "people", match: (p) => p.startsWith("/community") },
   { href: "/mypage", label: "マイ", icon: "person", match: (p) => p.startsWith("/mypage") },

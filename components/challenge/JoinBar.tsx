@@ -47,7 +47,7 @@ export function JoinBar({ challenge: ch }: { challenge: Challenge }) {
         </Button>
       )}
       {ch.status === "ended" && (
-        <ButtonLink href="/" variant="outline" size="lg" className="flex-1">
+        <ButtonLink href="/challenge" variant="outline" size="lg" className="flex-1">
           開催中のチャレンジを見る
         </ButtonLink>
       )}
